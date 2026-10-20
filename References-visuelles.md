@@ -1,6 +1,6 @@
 # Références visuelles
 
-Captures réelles d’Allumi avec le lot contacts 4.1, réalisées avec Chromium le 19 octobre 2026. Elles montrent uniquement **Atelier Exemple inc.**, entreprise fictive créée par les tests. La refonte est intégrée à `main`; le lot contacts reste en revue. Les montants, les dates et les événements illustrent un parcours de test.
+Captures réelles d’Allumi avec le lot contacts 4.1, réalisées avec Chromium le 19 octobre 2026. Elles montrent uniquement **Atelier Exemple inc.**, entreprise fictive créée par les tests. La refonte et le lot contacts sont intégrés à `main`. Les montants, les dates et les événements illustrent un parcours de test.
 
 Ordinateur : 1280 × 720 px (capture pleine page). Téléphone : émulation Pixel 7, 412 × 839 px CSS (zone visible du téléphone, navigation inférieure comprise). Ces images ne constituent pas une validation Safari ou sur appareil physique. Sur téléphone, les tableaux larges se font défiler horizontalement; la capture en montre le début.
 
@@ -141,3 +141,11 @@ Les sections donnent accès aux outils existants et indiquent ce qui reste à li
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/espace-ventes-mobile.png" alt="Espace Ventes — téléphone" width="412">
 
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/menu-complet-mobile.png" alt="Menu complet sur téléphone" width="412">
+
+## Versions et mises à jour
+
+![Versions sur ordinateur](images/versions-desktop.png)
+
+![Versions sur téléphone](images/versions-mobile.png)
+
+Captures du serveur de test : l’agent hôte est désactivé et la consultation GitHub peut être indisponible dans l’environnement isolé. Elles ne représentent pas une mise à jour réelle de Proxmox. Voir [[Mise-a-jour]] et [[Application-mobile]].
