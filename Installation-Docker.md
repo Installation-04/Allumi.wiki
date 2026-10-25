@@ -2,6 +2,21 @@
 
 À partir de v0.4.0-alpha.10, la pile fournit **l’application en HTTP et PostgreSQL privé**, sans Caddy, certificat, domaine obligatoire ni service ACME. Le service ponctuel `migrate` applique les migrations avant le démarrage de l’application. Linux **AMD64 et ARM64** sont construits et testés nativement; Docker sélectionne l’architecture du serveur.
 
+## Images déjà construites
+
+Chaque version étiquetée a ses images **application** et **migrations** construites et publiées (`ghcr.io/installation-04/allumi` et `…-migrate`, AMD64 et ARM64) **avant** la publication de la release : le workflow Release garde la release en brouillon tant que les deux architectures et leurs manifestes ne sont pas vérifiés. Une copie placée exactement sur une version (`git checkout v0.4.0-alpha.10`) **télécharge** ces images au lieu de les compiler, ce qui évite le build sur la VM (minutes de calcul, mémoire, accès aux dépôts de paquets).
+
+L’installateur choisit seul, et l’indique dans sa sortie :
+
+| Situation | Résultat |
+|---|---|
+| Copie sur une étiquette de version, fichiers suivis non modifiés | images publiées téléchargées, aucune compilation |
+| Branche, commit quelconque, fichiers modifiés | images construites sur place |
+| `--build` | images construites sur place, même sur une version |
+| Images publiées introuvables (hors ligne, version sans images, architecture non publiée) | repli automatique sur la construction, avec un avertissement |
+
+Le choix est inscrit dans `.env` (`ALLUMI_APP_IMAGE`, `ALLUMI_MIGRATE_IMAGE`, gérés par les scripts) pour que `docker compose up -d` reste cohérent. `./scripts/install-docker.sh`, `./scripts/update.sh` et `./scripts/up.sh` le recalculent à chaque passage; après un `git checkout` manuel, utiliser `./scripts/up.sh` plutôt que `docker compose up -d --build`. Les images ne sont pas signées; elles proviennent du workflow Release du dépôt.
+
 ## Installation en une commande
 
 `scripts/get.sh` détecte le système, le processeur et les prérequis, récupère la version la plus récente, puis lance l’installateur qui convient. Il s’exécute avec `sh` (sans Bash), donc directement depuis `curl` :
@@ -27,7 +42,7 @@ Le rapport indique le système (distribution, WSL), le processeur (`x86_64` ou `
 | Windows (Git Bash) | arrêt : le serveur tourne sous Linux (VM ou WSL 2); le client Windows s’y connecte |
 | Processeur autre qu’AMD64 ou ARM64 | arrêt (ex. ARM 32 bits) |
 
-Options : `--version v0.4.0-alpha.11` (sinon la plus récente, préversions comprises), `--branch main` (essais), `--dir`, `--docker-only` (Docker déjà installé : ni pare-feu ni tâche planifiée), `--yes` (sans confirmation), `--force`. Ce qui suit `--` va à l’installateur : `-- --app-url http://192.168.1.20:28080 --prepare-only`.
+Options : `--version v0.4.0-alpha.12` (sinon la plus récente, préversions comprises), `--branch main` (essais), `--dir`, `--docker-only` (Docker déjà installé : ni pare-feu ni tâche planifiée), `--yes` (sans confirmation), `--force`. Ce qui suit `--` va à l’installateur : `-- --app-url http://192.168.1.20:28080 --prepare-only`.
 
 Avant d’agir, le script résume l’installateur retenu et demande confirmation sur le terminal; sans terminal, il exige `--yes`. Le dépôt est cloné dans `/opt/allumi` (ou `~/allumi` sans droits), sur l’étiquette de version. Un dépôt existant n’est mis à jour que s’il est sans modification locale, et une installation existante garde ses secrets, ses volumes et son `APP_URL`.
 
@@ -40,7 +55,7 @@ Prérequis : Docker Engine, Compose v2, Bash, OpenSSL et Git; un compte autoris�
 ```bash
 git clone https://github.com/Installation-04/Allumi.git allumi
 cd allumi
-git checkout v0.4.0-alpha.11
+git checkout v0.4.0-alpha.12
 ./scripts/install-docker.sh
 ```
 
@@ -72,7 +87,7 @@ Le script génère les secrets, prépare `.env` atomiquement avec permissions 60
 
 ## Premier accès
 
-Ouvrir `http://ADRESSE_VM:28080`. Relever `SETUP_TOKEN` dans le `.env` privé pour créer l’entreprise et l’administrateur. En production, `/setup` reste fermé sans ce jeton, même en HTTP. Les cookies de session fonctionnent en HTTP; l’URL `APP_URL` doit correspondre au protocole effectivement utilisé. Voir [[Premier-demarrage]].
+Ouvrir `http://ADRESSE_VM:28080`. **Le jeton d’installation est affiché à la fin de l’installation** (ligne « Jeton »); il se saisit une seule fois pour créer l’entreprise et l’administrateur. Il n’est montré que tant que la page `/setup` est ouverte : sur une instance déjà configurée, le script dit qu’il est inutile au lieu de l’afficher, et si l’application ne répond pas il renvoie vers `SETUP_TOKEN` dans le `.env` privé. C’est le seul secret affiché; les autres restent dans `.env`. Le résumé peut finir dans l’historique du terminal ou dans un journal : ne le copie pas dans un canal public. En production, `/setup` reste fermé sans ce jeton, même en HTTP. Les cookies de session fonctionnent en HTTP; l’URL `APP_URL` doit correspondre au protocole effectivement utilisé. Voir [[Premier-demarrage]].
 
 ```bash
 docker compose ps
@@ -89,7 +104,7 @@ Sauvegarder la base et `.env` avant de changer de version. Depuis le dossier exi
 ```bash
 ./scripts/backup.sh
 git fetch --tags origin
-git checkout v0.4.0-alpha.11
+git checkout v0.4.0-alpha.12
 ./scripts/install-docker.sh --app-url http://192.168.1.20:28080 --http-port 28080
 ```
 
