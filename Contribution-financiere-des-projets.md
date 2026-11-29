@@ -50,3 +50,5 @@ La mise à jour ajoute une table de classement analytique et ses gardes, sans mo
 <img src="https://raw.githubusercontent.com/wiki/Installation-04/Allumi/images/contribution-projets-en-dark-mobile.png" alt="Project contribution on mobile in English" width="412">
 
 Captures réelles de l’interface, centrées sur le rapport et utilisant uniquement des données fictives.
+
+Pour comparer le réel à des objectifs de période, ouvre [[Budgets-des-projets]]. Le réel y est arrêté à aujourd’hui et les objectifs ne sont pas proratisés; les budgets d’entreprise restent distincts.

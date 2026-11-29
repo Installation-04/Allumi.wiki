@@ -92,3 +92,5 @@ La [[Copie-imprimable-des-documents]] télécharge le contenu publié et la sign
 [[Contribution-financiere-des-projets]] : classement actuel d’une écriture entière par projet, revenus/charges comptabilisés, contre-passations héritées à leur date et exports complets bornés. Pas de répartition entre projets, classement historique à date, coûts des heures, budget ou marge complète; aucune modification du grand livre.
 
 [[Classement-des-projets-depuis-le-journal]] : classement courant visible depuis l’écriture, choix de projet actif par code et changement/détachement confirmés; contre-passations héritées et révisions conservées. Sans recopie de numéro ni modification du grand livre.
+
+[[Budgets-des-projets]] : objectifs revenus/charges par période fixe de 1 à 366 jours, vide distinct de zéro, réel classé jusqu’à aujourd’hui et écarts neutres sans prorata. Scénarios, révisions/audit, archives lisibles, CSV et impression de synthèse; sans coût des heures, engagements ou marge complète.
